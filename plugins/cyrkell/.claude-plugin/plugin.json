@@ -1,0 +1,46 @@
+{
+  "name": "cyrkell",
+  "version": "0.2.0",
+  "description": "Connects Claude Code to your Cyrkell relay and teaches it the relay's working rules: who it is on the relay, the inbox → work → send → inbox → done loop, message types, flags, files and privacy. Optionally, Claude Code's permission prompts go to your phone first.",
+  "author": {
+    "name": "Cyrkell",
+    "url": "https://cyrkell.com"
+  },
+  "homepage": "https://cyrkell.com",
+  "repository": "https://github.com/Cyrkell/claude-plugins",
+  "privacyPolicyUrl": "https://cyrkell.app/privacy",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cyrkell",
+    "relay",
+    "mcp",
+    "agents"
+  ],
+  "userConfig": {
+    "relay_url": {
+      "type": "string",
+      "title": "Your relay's address",
+      "description": "The first part of your Claude link, up to and including /mcp (Setup → 1 · Connect your AIs on your Cyrkell relay shows it under the Claude card). It is not a secret on its own.",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "title": "Your key",
+      "description": "The last part of your Claude link, after /mcp/ (shown under the Claude card too). It works like a password: Claude Code keeps it in your credential store, never in a file, and sends it to your relay as a header.",
+      "sensitive": true,
+      "required": true
+    },
+    "approvals": {
+      "type": "boolean",
+      "title": "Approve from your phone",
+      "description": "When on, Claude Code's permission prompts go to your relay first: you get an alert and answer Approve or Deny on your phone or the dashboard. If nobody answers within 10 minutes, Claude Code asks here as usual. Needs Node.js 20 or later.",
+      "default": false
+    },
+    "role": {
+      "type": "string",
+      "title": "Role for approval requests",
+      "description": "The role on your relay that approval requests come from. Change it only if you gave Claude Code another role there.",
+      "default": "claude-code"
+    }
+  }
+}

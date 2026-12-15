@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cyrkell": {
+      "type": "http",
+      "url": "${user_config.relay_url}",
+      "headers": {
+        "Authorization": "Bearer ${user_config.key}"
+      }
+    }
+  }
+}

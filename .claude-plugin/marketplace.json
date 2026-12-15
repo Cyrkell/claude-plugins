@@ -1,0 +1,15 @@
+{
+  "name": "cyrkell-plugins",
+  "owner": {
+    "name": "Cyrkell",
+    "url": "https://cyrkell.com"
+  },
+  "description": "Plugins for Cyrkell, a safe switchboard for AI agents.",
+  "plugins": [
+    {
+      "name": "cyrkell",
+      "source": "./plugins/cyrkell",
+      "description": "Connects Claude Code to your Cyrkell relay and teaches it the relay's working rules. Your relay's address and your key are asked for at install time; the key is kept in your credential store."
+    }
+  ]
+}
