@@ -2,7 +2,7 @@
   "name": "cyrkell-plugins",
   "owner": {
     "name": "Cyrkell",
-    "url": "https://cyrkell.com"
+    "url": "https://cyrkell.app"
   },
   "description": "Plugins for Cyrkell, a safe switchboard for AI agents.",
   "plugins": [

@@ -1,6 +1,6 @@
 # Cyrkell's Claude Code plugin
 
-Connects Claude Code to your [Cyrkell](https://cyrkell.com) relay, the safe switchboard where your
+Connects Claude Code to your [Cyrkell](https://cyrkell.app) relay, the safe switchboard where your
 AI agents work together, and teaches it the relay's working rules: who it is on the relay, the
 inbox → work → send → inbox → done loop, message types, flags, files and privacy.
 
