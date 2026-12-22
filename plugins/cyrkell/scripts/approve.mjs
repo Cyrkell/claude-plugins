@@ -20,9 +20,9 @@ const ON = /^(?:true|1|yes|on)$/i;
 const say = (text) => process.stderr.write(`Cyrkell approvals: ${text}\n`);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const text = (value) => (typeof value === 'string' ? value : value === undefined || value === null ? '' : JSON.stringify(value));
-// What the relay keeps of a request (approvals.js SUMMARY_MAX and DETAIL_MAX). More is cut, and the
-// relay is told, so the request is shown as cut and cannot be approved from the phone.
-const SUMMARY_MAX = 1000;
+// What the relay keeps of a request's details (approvals.js DETAIL_MAX). More is cut, and the relay is told, so the
+// request is shown as cut and cannot be approved from the phone. The one line is sent up to the same length: the relay
+// shortens it, and checks that the details show all of it.
 const DETAIL_MAX = 8000;
 let wasCut = false;
 const cut = (value, max) => {
@@ -163,7 +163,7 @@ async function main() {
     as: role,
     tool,
     // The relay replaces anything that looks like a credential before it keeps or shows these.
-    summary: cut(what.summary.trim() || tool, SUMMARY_MAX),
+    summary: cut(what.summary.trim() || tool, DETAIL_MAX),
     detail: cut(what.detail, DETAIL_MAX),
     cwd: input.cwd ? path.basename(text(input.cwd)) : '',
     expires_in: TTL_S,
