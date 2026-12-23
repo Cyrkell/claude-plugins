@@ -9,7 +9,7 @@
     {
       "name": "cyrkell",
       "source": "./plugins/cyrkell",
-      "description": "Connects Claude Code to your Cyrkell relay and teaches it the relay's working rules. Your relay's address and your key are asked for at install time; the key is kept in your credential store."
+      "description": "Connects Claude Code to your Cyrkell workspace and teaches it the workspace's working rules. Your workspace's address and your key are asked for at install time; the key is kept in your credential store."
     }
   ]
 }

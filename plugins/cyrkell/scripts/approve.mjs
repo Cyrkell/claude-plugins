@@ -92,7 +92,7 @@ function describeFields(tool, input, cwd) {
       return { summary: file, detail: `Replace${input.replace_all ? ' (every match)' : ''}:\n${text(input.old_string)}\n\nWith:\n${text(input.new_string)}` };
     case 'MultiEdit': {
       const edits = Array.isArray(input.edits) ? input.edits : [];
-      return { summary: `${file} (${edits.length} changes)`, detail: edits.map((e) => `Replace:\n${text(e?.old_string)}\n\nWith:\n${text(e?.new_string)}`).join('\n\n') };
+      return { summary: `${file} (${edits.length} changes)`, detail: edits.map((e) => `Replace${e?.replace_all ? ' (every match)' : ''}:\n${text(e?.old_string)}\n\nWith:\n${text(e?.new_string)}`).join('\n\n') };
     }
     case 'Write':
       return { summary: file, detail: text(input.content) };
@@ -129,9 +129,9 @@ async function call(base, key, method, route, body, timeoutMs = 15_000) {
     });
     const json = await res.json().catch(() => null);
     if (res.ok && json?.ok) return { ok: true, data: json.data };
-    return { ok: false, error: scrub(json?.error ?? `your relay answered HTTP ${res.status}.`), retry: res.status >= 500 || res.status === 429 };
+    return { ok: false, error: scrub(json?.error ?? `your workspace answered HTTP ${res.status}.`), retry: res.status >= 500 || res.status === 429 };
   } catch (error) {
-    return { ok: false, error: `your relay could not be reached (${scrub(error?.cause?.code ?? error?.name ?? 'error')}).`, retry: true };
+    return { ok: false, error: `your workspace could not be reached (${scrub(error?.cause?.code ?? error?.name ?? 'error')}).`, retry: true };
   }
 }
 
@@ -154,7 +154,7 @@ async function main() {
   if (input?.hook_event_name !== 'PermissionRequest') return;
   const base = restBase(env.CLAUDE_PLUGIN_OPTION_RELAY_URL);
   const key = String(env.CLAUDE_PLUGIN_OPTION_KEY ?? '').trim();
-  if (!base || !key) return say("approvals are on, but your relay's address or key is missing: /plugin configure cyrkell@cyrkell-plugins sets them.");
+  if (!base || !key) return say("approvals are on, but your workspace's address or key is missing: /plugin configure cyrkell@cyrkell-plugins sets them.");
   const role = String(env.CLAUDE_PLUGIN_OPTION_ROLE ?? '').trim() || 'claude-code';
   const tool = text(input.tool_name) || 'a tool';
   const what = describe(tool, input.tool_input && typeof input.tool_input === 'object' ? input.tool_input : {}, text(input.cwd));
@@ -181,7 +181,7 @@ async function main() {
       // Only this request's own answer counts: another id, or another expiry for the same id (a relay
       // restored to an earlier time can give an id again), is not an answer to it.
       if (text(read.data.id) !== id || (asked.data.expires && read.data.expires && read.data.expires !== asked.data.expires)) {
-        return say(`the relay answered for another request than ${id}. Answer here instead.`);
+        return say(`the workspace answered for another request than ${id}. Answer here instead.`);
       }
       if (status === 'allowed') return decide({ behavior: 'allow' });
       if (status === 'denied') return decide({ behavior: 'deny', message: `Denied from Cyrkell by the owner${note ? `: ${text(note)}` : '.'}` });
